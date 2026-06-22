@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #2c1f16 0%, #16100c 45%, #0e0a07 100%);
+    color: theme("colors.bone");
+    font-family: theme("fontFamily.body");
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: theme("colors.dial.DEFAULT");
+    color: #16100c;
+  }
+}
+
+@layer components {
+  /* Brushed-metal / walnut cabinet panel */
+  .cabinet-grain {
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 220, 170, 0.018) 0px,
+        rgba(255, 220, 170, 0.018) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(180deg, #2c1f16 0%, #211711 55%, #1a120c 100%);
+  }
+
+  /* Speaker-grille perforation, used behind the VU panel */
+  .grille {
+    background-image: radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0.5) 0.9px,
+      transparent 1.2px
+    );
+    background-size: 6px 6px;
+  }
+
+  .dial-glow {
+    text-shadow:
+      0 0 8px rgba(240, 162, 58, 0.55),
+      0 0 2px rgba(255, 206, 110, 0.8);
+  }
+
+  .scrollthin::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  .scrollthin::-webkit-scrollbar-thumb {
+    background: theme("colors.dial.deep");
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .scrollthin::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.dial.dim");
+    background-clip: padding-box;
+    border: 2px solid transparent;
+  }
+  .scrollthin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Range input — the volume knob slider */
+input[type="range"].vol {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    theme("colors.dial.DEFAULT") var(--fill, 60%),
+    rgba(255, 255, 255, 0.1) var(--fill, 60%)
+  );
+  outline: none;
+}
+input[type="range"].vol::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffce6e, #c97a1f 70%);
+  box-shadow: theme("boxShadow.knob");
+  cursor: pointer;
+}
+input[type="range"].vol::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffce6e, #c97a1f 70%);
+  box-shadow: theme("boxShadow.knob");
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
