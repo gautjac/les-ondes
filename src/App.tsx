@@ -6,8 +6,10 @@ import { StationRow } from "./components/StationRow";
 import { FavouritesStrip } from "./components/FavouritesStrip";
 import { VibePanel } from "./components/VibePanel";
 import { Onboarding } from "./components/Onboarding";
+import { MiniPlayer } from "./components/MiniPlayer";
 import { usePlayer } from "./usePlayer";
 import { useSearch } from "./useSearch";
+import { useDocumentPiP } from "./useDocumentPiP";
 import { searchStations, vibeSearch } from "./radio";
 import {
   db,
@@ -43,6 +45,7 @@ export default function App() {
 
   const player = usePlayer(initialVolume);
   const live = useSearch(query, vibeStations ? null : active);
+  const pip = useDocumentPiP();
 
   const favourites =
     useLiveQuery(() => db.favourites.orderBy("savedAt").reverse().toArray(), []) ?? [];
@@ -222,17 +225,45 @@ export default function App() {
             <p className="font-mono text-[10px] text-muted">FM · AM · ∞</p>
           </div>
         </div>
-        <button
-          onClick={() => {
-            setOnboarded(false);
-          }}
-          aria-label="Revoir l'intro"
-          className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-dial transition-colors"
-          title="À propos"
-        >
-          ?
-        </button>
+        <div className="flex items-center gap-1">
+          {pip.supported && (
+            <button
+              onClick={() => {
+                if (pip.pipWindow) pip.close();
+                else void pip.open();
+              }}
+              aria-label={pip.pipWindow ? "Fermer le mini-poste" : "Détacher un mini-poste flottant"}
+              className={`grid h-8 w-8 place-items-center rounded-lg transition-colors ${
+                pip.pipWindow ? "text-dial-glow" : "text-muted hover:text-dial"
+              }`}
+              title={pip.pipWindow ? "Fermer le mini-poste" : "Mini-poste flottant"}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <rect x="11" y="10" width="8" height="6" rx="1" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+          )}
+          <button
+            onClick={() => {
+              setOnboarded(false);
+            }}
+            aria-label="Revoir l'intro"
+            className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:text-dial transition-colors"
+            title="À propos"
+          >
+            ?
+          </button>
+        </div>
       </header>
+
+      <MiniPlayer
+        pipWindow={pip.pipWindow}
+        player={player}
+        favourites={favourites}
+        facing={facing}
+        onPlaySaved={playSaved}
+      />
 
       <Transport
         player={player}
